@@ -204,7 +204,8 @@ main{padding-top:22px}
 <section id="contact">
   <div class="file"><b>contact.sh</b><span>./hire-me.sh</span></div>
   <h2>Let's work together</h2>
-  <p class="lead">Open to freelance projects in web and mobile development, frontend architecture and AI automation.</p>
+  <p class="lead">Open to freelance projects in web and mobile development, frontend architecture and AI automation. Email me to connect.</p>
+  <p class="mono" style="font-size:15px;color:var(--a);margin:0 0 4px" id="mailtxt"></p>
   <div class="cta"><a class="btn pri" id="mail" href="#">Send an email →</a></div>
 </section>
 </main>
@@ -213,7 +214,7 @@ main{padding-top:22px}
 
 <script>
 // Optional: add a contact email to show the Contact section (leave empty to hide it).
-var CONTACT_EMAIL = "";
+var CONTACT_EMAIL = "bijwepoonam14@gmail.com";
 
 (function(){
   var d=document, root=d.documentElement;
@@ -225,7 +226,7 @@ var CONTACT_EMAIL = "";
   setTheme(saved||'dark');
   d.getElementById('theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
   // contact
-  if(CONTACT_EMAIL){d.getElementById('contact').style.display='block';d.getElementById('contact-nav').hidden=false;d.getElementById('mail').href='mailto:'+CONTACT_EMAIL}
+  if(CONTACT_EMAIL){d.getElementById('contact').style.display='block';d.getElementById('contact-nav').hidden=false;d.getElementById('mail').href='mailto:'+CONTACT_EMAIL;d.getElementById('mailtxt').textContent='> '+CONTACT_EMAIL}
   // typewriter
   var words=['Full Stack Developer','AI Automation Specialist','React · Next.js · Node.js','Claude Code Agent Builder'],wi=0,ci=words[0].length,del=true,el=d.getElementById('typed');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
