@@ -16,7 +16,7 @@
 --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 [data-theme=light]{--bg:#f6f7fb;--panel:#fff;--panel2:#eef1f8;--line:#d9dfec;--tx:#141a2e;--mut:#56627f;--a:#0891b2;--b:#7c3aed;--ok:#16a34a;--warn:#b45309}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased;padding-bottom:34px}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
 body::before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--b) 18%,transparent),transparent 60%),radial-gradient(700px 420px at 0% 100%,color-mix(in srgb,var(--a) 14%,transparent),transparent 60%);z-index:-1}
 a{color:inherit}
 .mono{font-family:var(--mono)}
@@ -36,8 +36,11 @@ nav a svg{width:15px;height:15px;flex:none}
 .avail{display:flex;gap:8px;align-items:center;font:12.5px var(--mono);color:var(--tx);padding:9px 12px;border:1px solid color-mix(in srgb,var(--ok) 40%,transparent);background:color-mix(in srgb,var(--ok) 10%,transparent);border-radius:999px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px transparent}100%{box-shadow:0 0 0 0 transparent}}
-.theme{font:13px var(--mono);cursor:pointer;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px;text-align:left}
-.theme:hover{border-color:var(--a)}
+.theme-fab{position:fixed;top:14px;right:16px;z-index:6;width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--panel);color:var(--tx);border:1px solid var(--line);cursor:pointer;box-shadow:0 8px 24px -12px #000a;transition:.15s}
+.theme-fab:hover{border-color:var(--a);color:var(--a)}
+.theme-fab svg{width:20px;height:20px}
+.theme-fab .i-sun{display:none}
+[data-theme=light] .theme-fab .i-sun{display:block}[data-theme=light] .theme-fab .i-moon{display:none}
 main{padding:34px clamp(18px,4vw,48px) 60px;min-width:0}
 section{margin-bottom:64px;scroll-margin-top:24px}
 .file{display:flex;align-items:center;gap:10px;font:12.5px var(--mono);color:var(--mut);margin-bottom:18px}
@@ -103,25 +106,33 @@ h2{font-size:clamp(24px,3vw,32px);margin:0 0 6px;letter-spacing:-.02em}
 .log .stk{font:12.5px var(--mono);color:var(--a)}
 .log p{margin:6px 0 0;color:var(--mut);max-width:66ch}
 /* contact + footer */
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.social a{display:grid;place-items:center;width:46px;height:46px;color:var(--tx);background:var(--panel);border:1px solid var(--line);border-radius:12px;transition:.15s}
+.social a:hover{border-color:var(--a);color:var(--a);transform:translateY(-2px)}
+.social a svg{width:21px;height:21px}
+.side-social{display:flex;gap:10px}
+.side-social a{display:grid;place-items:center;width:40px;height:40px;color:var(--mut);background:var(--panel);border:1px solid var(--line);border-radius:10px;transition:.15s}
+.side-social a:hover{color:var(--a);border-color:var(--a);transform:translateY(-2px)}
+.side-social a svg{width:18px;height:18px}
 #contact{display:none}
-.statusbar{position:fixed;left:0;right:0;bottom:0;height:28px;background:linear-gradient(100deg,var(--a),var(--b));color:#06101c;font:12px/28px var(--mono);display:flex;gap:18px;padding:0 14px;overflow:hidden;white-space:nowrap;z-index:5}
-.statusbar span:last-child{margin-left:auto}
+.statusbar{background:linear-gradient(100deg,var(--a),var(--b));color:#06101c;font:12px/36px var(--mono);display:flex;flex-wrap:wrap;gap:6px 18px;padding:0 clamp(14px,3vw,28px);justify-content:space-between}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s,transform .5s}
 .reveal.in{opacity:1;transform:none}
 .nojs .reveal{opacity:1;transform:none}
 @media (max-width:900px){
 .shell{grid-template-columns:1fr}
 aside{position:sticky;top:0;z-index:4;height:auto;flex-direction:row;align-items:center;gap:12px;padding:10px 14px;border-right:0;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);overflow-x:auto}
-.explorer-title,.side-foot .avail,.brand span{display:none}
+.explorer-title,.brand span{display:none}
 nav ul{display:flex;margin:0;gap:4px}nav a{white-space:nowrap;padding:7px 10px}nav a .ext{display:none}
-.side-foot{margin:0 0 0 auto}.theme{padding:7px 10px}
+.side-foot{display:none}aside{padding-right:68px}
 main{padding-top:22px}
 }
-@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.groups,.cards{grid-template-columns:1fr}.statusbar span:nth-child(3){display:none}}
+@media (max-width:640px){.stats{grid-template-columns:1fr 1fr}.groups,.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body class="nojs">
+<button class="theme-fab" id="theme" type="button" aria-label="Switch to light theme" title="Toggle light / dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 <div class="shell">
 <aside>
   <div class="brand"><i>PB</i><span>poonam.dev</span></div>
@@ -136,8 +147,7 @@ main{padding-top:22px}
     </ul>
   </nav>
   <div class="side-foot">
-    <div class="avail"><span class="dot"></span>Open to freelance</div>
-    <button class="theme" id="theme" type="button" aria-label="Toggle light and dark theme">◐ theme: <span id="tname">dark</span></button>
+    <div class="side-social" aria-label="Social links"><a href="https://github.com/poonambijwe" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://www.linkedin.com/in/poonambijwe/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://me.developers.google.com/u/poonambijwe" target="_blank" rel="noopener noreferrer" aria-label="Google Developers profile" title="Google Developers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 5l-3 14"/></svg></a></div>
   </div>
 </aside>
 
@@ -207,10 +217,11 @@ main{padding-top:22px}
   <p class="lead">Open to freelance projects in web and mobile development, frontend architecture and AI automation. Email me to connect.</p>
   <p class="mono" style="font-size:15px;color:var(--a);margin:0 0 4px" id="mailtxt"></p>
   <div class="cta"><a class="btn pri" id="mail" href="#">Send an email →</a></div>
+  <div class="social" aria-label="Social links"><a href="https://github.com/poonambijwe" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://www.linkedin.com/in/poonambijwe/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://me.developers.google.com/u/poonambijwe" target="_blank" rel="noopener noreferrer" aria-label="Google Developers profile" title="Google Developers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5"/><path d="M16 7l5 5-5 5"/><path d="M13.5 5l-3 14"/></svg></a></div>
 </section>
 </main>
 </div>
-<div class="statusbar" role="status"><span>⎇ main</span><span>● Open to freelance</span><span>Pune, India</span><span>© 2026 Poonam Bijwe</span></div>
+<footer class="statusbar"><span>⎇ main</span><span>● Open to freelance</span><span>Pune, India</span><span>© 2026 Poonam Bijwe</span></footer>
 
 <script>
 // Optional: add a contact email to show the Contact section (leave empty to hide it).
@@ -222,7 +233,7 @@ var CONTACT_EMAIL = "bijwepoonam14@gmail.com";
   // theme
   var saved; try{saved=localStorage.getItem('pb-theme')}catch(e){}
   if(!saved&&window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches)saved='light';
-  function setTheme(t){root.setAttribute('data-theme',t);d.getElementById('tname').textContent=t;var m=d.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f6f7fb':'#0b1020';try{localStorage.setItem('pb-theme',t)}catch(e){}}
+  function setTheme(t){root.setAttribute('data-theme',t);var tb=d.getElementById('theme');tb.setAttribute('aria-label','Switch to '+(t==='dark'?'light':'dark')+' theme');var m=d.querySelector('meta[name=theme-color]');if(m)m.content=t==='light'?'#f6f7fb':'#0b1020';try{localStorage.setItem('pb-theme',t)}catch(e){}}
   setTheme(saved||'dark');
   d.getElementById('theme').addEventListener('click',function(){setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark')});
   // contact
